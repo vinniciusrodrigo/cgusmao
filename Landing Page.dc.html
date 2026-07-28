@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#f2eee4">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#f2eee4"></rect>
+    <rect x="35" y="20" width="30" height="60" rx="15" fill="#1e3a2f"></rect>
+    <text x="50" y="48" font-family="Georgia, serif" font-size="16" fill="white" text-anchor="middle">C</text>
+    <text x="50" y="68" font-family="Georgia, serif" font-size="16" fill="white" text-anchor="middle">G</text>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: oklch(97% 0.014 80); color: oklch(20% 0.02 155); font-family: 'Montserrat', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: oklch(30% 0.05 155); text-decoration: none; }
+    a:hover { color: oklch(22% 0.05 155); }
+    * { box-sizing: border-box; }
+    input::placeholder, textarea::placeholder { color: oklch(62% 0.015 80); }
+    #circlePath { }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  </style>
+</helmet>
+
+<div style="overflow-x: hidden;">
+
+  <!-- HEADER -->
+  <header style="position: sticky; top: 0; z-index: 50; background: oklch(97% 0.014 80 / 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid oklch(90% 0.02 80);">
+    <div style="max-width: 1220px; margin: 0 auto; padding: 16px {{ headerPadX }}; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="#top" style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+        <img src="assets/logo-cg.png" alt="CGusmão" style="width: 40px; height: auto; flex-shrink: 0;"></img>
+        <span style="display: {{ logoTextDisplay }}; font-family: 'Newsreader', Georgia, serif; font-size: 17.5px; line-height: 1.15; color: oklch(20% 0.03 155);">
+          CGusmão<br>
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(45% 0.03 155); font-family: 'Montserrat', sans-serif;">Pessoas &amp; Bem-Estar</span>
+        </span>
+      </a>
+
+      <nav style="display: {{ navDisplayDesktop }}; gap: {{ navGap }}; align-items: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">
+        <a href="#sobre" style="color: oklch(28% 0.03 155);">Sobre</a>
+        <a href="#servicos" style="color: oklch(28% 0.03 155);">Serviços</a>
+        <a href="#portfolio" style="color: oklch(28% 0.03 155);">Portfólio</a>
+        <a href="#depoimentos" style="color: oklch(28% 0.03 155);">Depoimentos</a>
+        <a href="#blog" style="color: oklch(28% 0.03 155);">Blog</a>
+        <a href="#contato" style="color: oklch(28% 0.03 155);">Contato</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" style="display: {{ waButtonDisplay }}; align-items: center; gap: 8px; background: oklch(28% 0.045 155); color: white; padding: {{ waBtnPad }}; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;" style-hover="background: oklch(20% 0.045 155);">
+          Falar com CGusmão
+        </a>
+        <button onclick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ hamburgerDisplay }}; background: none; border: 1px solid oklch(85% 0.02 80); border-radius: 8px; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="18" height="14" viewBox="0 0 18 14"><rect width="18" height="1.6" y="0" fill="oklch(28% 0.03 155)"></rect><rect width="18" height="1.6" y="6.2" fill="oklch(28% 0.03 155)"></rect><rect width="18" height="1.6" y="12.4" fill="oklch(28% 0.03 155)"></rect></svg>
+        </button>
+      </div>
+    </div>
+
+    <div style="display: {{ mobileMenuDisplay }}; flex-direction: column; padding: 4px {{ headerPadX }} 22px; gap: 15px; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; background: oklch(97% 0.014 80);">
+      <a href="#sobre" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Sobre</a>
+      <a href="#servicos" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Serviços</a>
+      <a href="#portfolio" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Portfólio</a>
+      <a href="#depoimentos" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Depoimentos</a>
+      <a href="#blog" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Blog</a>
+      <a href="#contato" onclick="{{ closeMenu }}" style="color: oklch(28% 0.03 155);">Contato</a>
+      <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" onclick="{{ closeMenu }}" style="background: oklch(28% 0.045 155); color: white; padding: 13px 18px; border-radius: 6px; text-align: center; font-weight: 700;">Falar com CGusmão</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" style="max-width: 1220px; margin: 0 auto; padding: {{ heroPadTop }} {{ sectionPadX }} 0;">
+    <div style="display: grid; grid-template-columns: {{ twoColGrid }}; gap: 52px; align-items: center;">
+      <div style="animation: fadeUp 0.7s ease both;">
+        <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Psicologia · Neuropsicologia · Desenvolvimento Humano · Organizações</span>
+        <h1 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(34px, 4vw, 50px); line-height: 1.14; font-weight: 500; margin: 18px 0 22px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+          Cuidamos de pessoas para desenvolver potenciais e transformar contextos.
+        </h1>
+        <p style="font-size: 17px; line-height: 1.65; color: oklch(38% 0.03 100); max-width: 460px; margin: 0 0 32px;">
+          Psicologia, neuropsicologia e desenvolvimento humano em um mesmo olhar, do cuidado individual à saúde mental e liderança dentro das organizações.
+        </p>
+        <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" style="display: inline-flex; background: oklch(28% 0.045 155); color: white; padding: 16px 30px; border-radius: 6px; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;" style-hover="background: oklch(20% 0.045 155); transform: translateY(-1px);">Falar com CGusmão</a>
+      </div>
+
+      <div style="position: relative; aspect-ratio: 4/3.1; border-radius: 4px; overflow: hidden; background: oklch(90% 0.02 80);">
+        <img src="assets/foto-maria.png" alt="Conceição Gusmão em atendimento" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICON STRIP -->
+  <section style="background: oklch(28% 0.045 155); margin-top: 56px; padding: 30px {{ sectionPadX }};">
+    <div style="max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: {{ iconStripGrid }}; gap: 26px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid oklch(70% 0.03 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="17" height="17" viewBox="0 0 20 20"><path d="M10 3a4 4 0 0 0-4 4c0 1-1 1.5-1 3a3 3 0 0 0 2 2.8V16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-3.2a3 3 0 0 0 2-2.8c0-1.5-1-2-1-3a4 4 0 0 0-4-4Z" fill="none" stroke="white" stroke-width="1.3"></path></svg>
+        </div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(94% 0.01 155); line-height: 1.3;">Avaliação Neuropsicológica</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid oklch(70% 0.03 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="15" height="17" viewBox="0 0 18 20"><circle cx="9" cy="6" r="5" fill="none" stroke="white" stroke-width="1.3"></circle><path d="M2 19c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="white" stroke-width="1.3"></path></svg>
+        </div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(94% 0.01 155); line-height: 1.3;">Psicoterapia</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid oklch(70% 0.03 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="17" height="17" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="white" stroke-width="1.3"></circle><path d="M4 10h12M10 2.5c2 2 2 13 0 15M10 2.5c-2 2-2 13 0 15" fill="none" stroke="white" stroke-width="1.1"></path></svg>
+        </div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(94% 0.01 155); line-height: 1.3;">Reabilitação Cognitiva</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid oklch(70% 0.03 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="17" height="15" viewBox="0 0 20 16"><circle cx="7" cy="6" r="4" fill="none" stroke="white" stroke-width="1.2"></circle><circle cx="14" cy="6" r="4" fill="none" stroke="white" stroke-width="1.2"></circle><path d="M1.5 15c0-2.6 2.2-4 5.5-4s5.5 1.4 5.5 4M8 15c0-2.6 2.2-4 5.5-4s5.5 1.4 5.5 4" fill="none" stroke="white" stroke-width="1.2"></path></svg>
+        </div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(94% 0.01 155); line-height: 1.3;">Desenvolvimento de Lideranças</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid oklch(70% 0.03 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="17" height="15" viewBox="0 0 20 16"><rect x="2" y="2" width="16" height="10.5" rx="1" fill="none" stroke="white" stroke-width="1.3"></rect><path d="M1 15h18" stroke="white" stroke-width="1.3" stroke-linecap="round"></path></svg>
+        </div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(94% 0.01 155); line-height: 1.3;">Saúde Mental no Trabalho</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" style="max-width: 1220px; margin: 0 auto; padding: {{ sectionPadY }} {{ sectionPadX }}; display: grid; grid-template-columns: {{ sobreGrid }}; gap: 44px; align-items: center;">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Sobre</span>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 22px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+        Do cuidado individual ao desenvolvimento das organizações
+      </h2>
+      <p style="font-size: 16.5px; line-height: 1.78; color: oklch(35% 0.03 100); margin: 0 0 18px;">
+        Comecei minha carreira acreditando em ferramentas rápidas de diagnóstico comportamental, testes, perfis, categorias. A prática clínica e a experiência dentro de empresas mostraram outro caminho: pessoas não cabem em quadrantes.
+      </p>
+      <p style="font-size: 16.5px; line-height: 1.78; color: oklch(35% 0.03 100); margin: 0 0 30px;">
+        Hoje uno psicologia, neuropsicologia e desenvolvimento humano para entender a história, o contexto e o momento de cada pessoa, antes de qualquer rótulo. Esse mesmo olhar orienta o trabalho com lideranças e organizações.
+      </p>
+      <a href="#servicos" style="display: inline-flex; background: oklch(28% 0.045 155); color: white; padding: 15px 26px; border-radius: 6px; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;" style-hover="background: oklch(20% 0.045 155);">Conhecer a abordagem</a>
+    </div>
+
+    <div style="position: relative;">
+      <div style="aspect-ratio: 4/5; border-radius: 4px; overflow: hidden;">
+        <img src="assets/foto-sobre.png" alt="Conceição Gusmão em seu consultório" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>
+      </div>
+      <div style="position: absolute; left: -46px; bottom: -46px; width: 130px; height: 130px; display: {{ badgeDisplay }};">
+        <svg width="130" height="130" viewBox="0 0 130 130" style="animation: spin 26s linear infinite;">
+          <path id="circlePath" d="M 65,65 m -52,0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" fill="none"></path>
+          <text font-size="8.4" letter-spacing="2.2" fill="oklch(30% 0.045 155)" font-family="Montserrat, sans-serif" font-weight="600">
+            <textPath href="#circlePath">CIÊNCIA • ACOLHIMENTO • BEM-ESTAR • INCLUSÃO • </textPath>
+          </text>
+        </svg>
+        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/logo-cg.png" alt="CGusmão" style="width: 56px; height: auto;"></img>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" style="background: oklch(94% 0.018 80); padding: {{ sectionPadY }} {{ sectionPadX }};">
+    <div style="max-width: 1220px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto 56px;">
+        <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Serviços</span>
+        <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 16px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+          Duas frentes, uma mesma filosofia de cuidado
+        </h2>
+        <p style="font-size: 16px; color: oklch(38% 0.03 100); line-height: 1.6;">Psicologia e neuropsicologia para pessoas; desenvolvimento humano e saúde mental para organizações que querem crescer com responsabilidade.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px;">
+        <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 40px 34px; box-shadow: 0 18px 40px -24px oklch(20% 0.04 155 / 0.3);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid oklch(28% 0.045 155); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+            <svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="1.6"></circle></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; margin: 0 0 13px; color: oklch(18% 0.03 155);">Psicologia &amp; Neuropsicologia</h3>
+          <p style="font-size: 15.5px; line-height: 1.68; color: oklch(38% 0.03 100); margin: 0 0 20px;">Psicoterapia, avaliação neuropsicológica e reabilitação cognitiva, presencial ou online, em um espaço de escuta sem pressa e sem julgamento.</p>
+          <ul style="margin: 0 0 24px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px;">
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(28% 0.045 155); font-weight: 700;">—</span>Psicoterapia individual para adultos</li>
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(28% 0.045 155); font-weight: 700;">—</span>Avaliação neuropsicológica e reabilitação cognitiva</li>
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(28% 0.045 155); font-weight: 700;">—</span>Ansiedade, burnout e transições de vida</li>
+          </ul>
+          <a href="#contato" style="font-weight: 700; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(28% 0.045 155);">Agendar uma sessão →</a>
+        </div>
+
+        <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 40px 34px; box-shadow: 0 18px 40px -24px oklch(20% 0.04 155 / 0.3);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid oklch(58% 0.09 75); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+            <svg width="19" height="19" viewBox="0 0 20 20"><circle cx="7" cy="10" r="4.5" fill="none" stroke="oklch(58% 0.09 75)" stroke-width="1.6"></circle><circle cx="14" cy="10" r="4.5" fill="none" stroke="oklch(58% 0.09 75)" stroke-width="1.6"></circle></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; margin: 0 0 13px; color: oklch(18% 0.03 155);">Desenvolvimento &amp; Organizações</h3>
+          <p style="font-size: 15.5px; line-height: 1.68; color: oklch(38% 0.03 100); margin: 0 0 20px;">Consultoria em saúde mental no trabalho, NR-1 e desenvolvimento de lideranças, a partir de comportamento humano real — não de testes prontos.</p>
+          <ul style="margin: 0 0 24px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px;">
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(58% 0.09 75); font-weight: 700;">—</span>Desenvolvimento de lideranças e times</li>
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(58% 0.09 75); font-weight: 700;">—</span>Riscos psicossociais e adequação à NR-1</li>
+            <li style="font-size: 14.5px; color: oklch(30% 0.03 100); display: flex; gap: 10px;"><span style="color: oklch(58% 0.09 75); font-weight: 700;">—</span>Clima, cultura e segurança psicológica</li>
+          </ul>
+          <a href="#contato" style="font-weight: 700; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: oklch(58% 0.09 75);">Conversar sobre consultoria →</a>
+        </div>
+
+        <div style="background: transparent; border: 1.5px dashed oklch(78% 0.02 80); border-radius: 8px; padding: 40px 34px; display: flex; flex-direction: column;">
+          <span style="display: inline-block; background: oklch(90% 0.02 80); color: oklch(35% 0.03 155); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 22px; width: fit-content;">Em breve</span>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; margin: 0 0 13px; color: oklch(33% 0.03 155);">Treinamentos online</h3>
+          <p style="font-size: 15.5px; line-height: 1.68; color: oklch(45% 0.03 100); margin: 0;">Cursos digitais sobre liderança, saúde mental e qualidade de vida no trabalho, em preparação. Deixe seu contato para ser avisado no lançamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section id="clientes" style="max-width: 1220px; margin: 0 auto; padding: 64px {{ sectionPadX }} 40px; text-align: center;">
+    <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Clientes</span>
+    <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; margin: 14px 0 40px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+      Organizações que confiam no trabalho de desenvolvimento humano
+    </h2>
+    <div style="display: grid; grid-template-columns: {{ clientesGrid }}; gap: 24px; align-items: center; justify-items: center;">
+      <img src="assets/logos/logo-00.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-01.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-02.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-03.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-04.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-05.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-06.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-07.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-08.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-09.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-10.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-11.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-12.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-13.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-14.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-15.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-16.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-17.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-18.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-19.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-20.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-21.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-22.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-23.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-24.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-25.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-26.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+      <img src="assets/logos/logo-27.png" alt="Logo cliente" style="max-width: 130px; max-height: 56px; width: auto; height: auto; object-fit: contain;"></img>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" style="background: oklch(94% 0.018 80); padding: {{ sectionPadY }} {{ sectionPadX }};">
+    <div style="max-width: 1220px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto 56px;">
+        <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Portfólio</span>
+        <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 16px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+          Formatos para desenvolver pessoas e equipes
+        </h2>
+        <p style="font-size: 16px; color: oklch(38% 0.03 100); line-height: 1.6;">Programas sob medida para fortalecer lideranças, comunicação e gestão de pessoas dentro das organizações.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px;">
+        <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 36px 30px; box-shadow: 0 18px 40px -24px oklch(20% 0.04 155 / 0.28);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid oklch(28% 0.045 155); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <svg width="18" height="18" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="1.5"></rect><path d="M6 8h8M6 11h5" stroke="oklch(28% 0.045 155)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 500; margin: 0 0 11px; color: oklch(18% 0.03 155);">Treinamento</h3>
+          <p style="font-size: 15px; line-height: 1.65; color: oklch(38% 0.03 100); margin: 0;">Capacitação em liderança, gestão de pessoas e saúde mental no trabalho, desenhada para o momento real do time.</p>
+        </div>
+        <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 36px 30px; box-shadow: 0 18px 40px -24px oklch(20% 0.04 155 / 0.28);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid oklch(58% 0.09 75); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 3v2M6 6.5l1.4 1.4M14 6.5l-1.4 1.4M4 12h2.2M13.8 12H16" stroke="oklch(58% 0.09 75)" stroke-width="1.4" stroke-linecap="round"></path><path d="M10 8c-2 0-3.5 1.6-3.5 4 0 1.3.6 2.3 1.5 3h4c.9-.7 1.5-1.7 1.5-3 0-2.4-1.5-4-3.5-4Z" fill="none" stroke="oklch(58% 0.09 75)" stroke-width="1.4"></path></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 500; margin: 0 0 11px; color: oklch(18% 0.03 155);">Oratória</h3>
+          <p style="font-size: 15px; line-height: 1.65; color: oklch(38% 0.03 100); margin: 0;">Comunicação e presença para lideranças que precisam falar com clareza, segurança e autenticidade.</p>
+        </div>
+        <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 36px 30px; box-shadow: 0 18px 40px -24px oklch(20% 0.04 155 / 0.28);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid oklch(28% 0.045 155); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <svg width="18" height="18" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="1" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="1.4"></rect><path d="M6 17h8" stroke="oklch(28% 0.045 155)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 500; margin: 0 0 11px; color: oklch(18% 0.03 155);">Apresentação</h3>
+          <p style="font-size: 15px; line-height: 1.65; color: oklch(38% 0.03 100); margin: 0;">Palestras sobre saúde mental, riscos psicossociais e desenvolvimento humano para eventos e times corporativos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" style="max-width: 1220px; margin: 0 auto; padding: {{ sectionPadY }} {{ sectionPadX }};">
+    <div style="text-align: center; max-width: 580px; margin: 0 auto 52px;">
+      <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Depoimentos</span>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 0; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+        Histórias de quem viveu essa transformação
+      </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px;">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+        <div style="background: oklch(94% 0.018 80); border-radius: 8px; padding: 34px 30px; display: flex; flex-direction: column; gap: 20px;">
+          <svg width="28" height="21" viewBox="0 0 26 20"><path d="M0 20V11C0 4.9 4.3 0.7 10.4 0L11.2 3.1C7.2 4 5.3 6.5 5.1 9.3H10V20H0ZM15 20V11C15 4.9 19.3 0.7 25.4 0L26.2 3.1C22.2 4 20.3 6.5 20.1 9.3H25V20H15Z" fill="oklch(58% 0.09 75)"></path></svg>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.68; color: oklch(28% 0.03 100); flex: 1;">{{ t.quote }}</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 42px; height: 42px; border-radius: 50%; background: oklch(88% 0.02 80); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-weight: 700; font-size: 13.5px; color: oklch(20% 0.03 155);">{{ t.name }}</div>
+              <div style="font-size: 12.5px; color: oklch(48% 0.03 100);">{{ t.role }}</div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" style="background: oklch(94% 0.018 80); padding: {{ sectionPadY }} {{ sectionPadX }};">
+    <div style="max-width: 1220px; margin: 0 auto;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; margin-bottom: 48px;">
+        <div>
+          <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Blog</span>
+          <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 0; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+            Sobre pessoas, saúde mental e liderança
+          </h2>
+        </div>
+        <a href="#" style="font-weight: 700; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase;">Ver todos →</a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px;">
+        <a href="Artigo - Neuropsicologia.dc.html" style="background: oklch(99% 0.005 80); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 32px -22px oklch(20% 0.04 155 / 0.25);">
+          <div style="aspect-ratio: 16/10; overflow: hidden;">
+            <img src="assets/artigo-neuropsicologia.jpg" alt="Avaliação neuropsicológica em laboratório" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>
+          </div>
+          <div style="padding: 24px 24px 28px;">
+            <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(58% 0.09 75);">Neuropsicologia</span>
+            <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 19.5px; font-weight: 500; margin: 11px 0 9px; color: oklch(18% 0.03 155); line-height: 1.35;">O que a avaliação neuropsicológica revela e por que ela importa</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: oklch(44% 0.03 100);">Testes prontos simplificam demais a complexidade humana; entenda o valor de uma avaliação criteriosa.</p>
+          </div>
+        </a>
+        <a href="Artigo - NR-1.dc.html" style="background: oklch(99% 0.005 80); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 32px -22px oklch(20% 0.04 155 / 0.25);">
+          <div style="aspect-ratio: 16/10; overflow: hidden;">
+            <img src="assets/artigo-nr1.jpg" alt="Equipe de segurança do trabalho em fábrica" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>
+          </div>
+          <div style="padding: 24px 24px 28px;">
+            <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(58% 0.09 75);">NR-1</span>
+            <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 19.5px; font-weight: 500; margin: 11px 0 9px; color: oklch(18% 0.03 155); line-height: 1.35;">NR-1 na prática: como mapear riscos psicossociais sem burocracia</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: oklch(44% 0.03 100);">Um guia direto para RH e lideranças sobre saúde mental no trabalho e conformidade.</p>
+          </div>
+        </a>
+        <a href="Artigo - Seguranca Psicologica.dc.html" style="background: oklch(99% 0.005 80); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 32px -22px oklch(20% 0.04 155 / 0.25);">
+          <div style="aspect-ratio: 16/10; overflow: hidden;">
+            <img src="assets/artigo-lideranca.jpg" alt="Equipe de liderança em reunião de trabalho" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>
+          </div>
+          <div style="padding: 24px 24px 28px;">
+            <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(58% 0.09 75);">Liderança</span>
+            <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: 19.5px; font-weight: 500; margin: 11px 0 9px; color: oklch(18% 0.03 155); line-height: 1.35;">Segurança psicológica: a base invisível de times de alta performance</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: oklch(44% 0.03 100);">Como cultura organizacional e desenvolvimento de lideranças se conectam à saúde mental.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="background: oklch(28% 0.045 155); padding: {{ ctaPadY }} {{ sectionPadX }};">
+    <div style="max-width: 680px; margin: 0 auto; text-align: center;">
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(28px, 3vw, 38px); font-weight: 500; margin: 0 0 16px; color: white; letter-spacing: -0.01em;">
+        Cuidado que se traduz em desenvolvimento
+      </h2>
+      <p style="font-size: 16.5px; line-height: 1.6; color: oklch(85% 0.02 155); margin: 0 0 32px;">Fale com Conceição Gusmão hoje e dê o primeiro passo, para você, sua equipe ou sua organização.</p>
+      <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" style="display: inline-flex; background: white; color: oklch(28% 0.045 155); padding: 16px 30px; border-radius: 6px; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;" style-hover="transform: translateY(-2px);">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" style="max-width: 1220px; margin: 0 auto; padding: {{ sectionPadY }} {{ sectionPadX }}; display: grid; grid-template-columns: {{ contatoGrid }}; gap: 44px;">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(58% 0.09 75);">Contato</span>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; margin: 14px 0 18px; color: oklch(18% 0.03 155); letter-spacing: -0.01em;">
+        Vamos conversar
+      </h2>
+      <p style="font-size: 16.5px; line-height: 1.68; color: oklch(36% 0.03 100); margin: 0 0 34px; max-width: 440px;">
+        Seja para uma avaliação neuropsicológica, um espaço de psicoterapia ou uma consultoria em saúde mental e liderança para sua organização, o primeiro passo é uma conversa simples.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 14px; background: oklch(94% 0.018 80); border-radius: 8px; padding: 18px 22px;" style-hover="transform: translateY(-2px);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: oklch(28% 0.045 155); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-6.9 12L2 18l4.2-1.1A8 8 0 1 0 10 2Z" fill="none" stroke="white" stroke-width="1.6"></path></svg>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: oklch(20% 0.03 155);">WhatsApp</div>
+            <div style="font-size: 13px; color: oklch(46% 0.03 100);">Resposta em até 1 dia útil</div>
+          </div>
+        </a>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 4px 22px;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: oklch(94% 0.018 80); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="18" height="14" viewBox="0 0 18 14"><rect width="18" height="14" rx="2" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="1.5"></rect><path d="M1 2l8 6 8-6" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="1.5"></path></svg>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: oklch(20% 0.03 155);">cgusmao@cgusmao.com.br</div>
+            <div style="font-size: 13px; color: oklch(46% 0.03 100);">Atendimento online e presencial</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: oklch(99% 0.005 80); border-radius: 8px; padding: 38px; box-shadow: 0 22px 50px -26px oklch(20% 0.05 155 / 0.32); border: 1px solid oklch(90% 0.015 80);">
+      <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 340px; gap: 14px;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: oklch(90% 0.02 80); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="18" viewBox="0 0 24 18"><path d="M2 9l7 7L22 2" fill="none" stroke="oklch(28% 0.045 155)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <h3 style="font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 20px; margin: 0; color: oklch(18% 0.03 155);">Mensagem enviada</h3>
+          <p style="margin: 0; font-size: 14.5px; color: oklch(42% 0.03 100); max-width: 260px;">Obrigada por escrever. Retornaremos em breve, com atenção.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ formNotSubmitted }}" hint-placeholder-val="{{ true }}">
+        <form onsubmit="{{ handleSubmit }}" style="display: flex; flex-direction: column; gap: 17px;">
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 7px; color: oklch(28% 0.03 155);">Nome</label>
+            <input value="{{ formName }}" oninput="{{ setFormName }}" type="text" required="" placeholder="Seu nome" style="width: 100%; padding: 13px 15px; border-radius: 6px; border: 1px solid oklch(85% 0.012 80); font-size: 15px; font-family: inherit; background: oklch(97% 0.014 80);"></input>
+          </div>
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 7px; color: oklch(28% 0.03 155);">E-mail</label>
+            <input value="{{ formEmail }}" oninput="{{ setFormEmail }}" type="email" required="" placeholder="voce@email.com" style="width: 100%; padding: 13px 15px; border-radius: 6px; border: 1px solid oklch(85% 0.012 80); font-size: 15px; font-family: inherit; background: oklch(97% 0.014 80);"></input>
+          </div>
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 7px; color: oklch(28% 0.03 155);">Assunto</label>
+            <select value="{{ formSubject }}" onchange="{{ setFormSubject }}" style="width: 100%; padding: 13px 15px; border-radius: 6px; border: 1px solid oklch(85% 0.012 80); font-size: 15px; font-family: inherit; background: oklch(97% 0.014 80);">
+              <option value="sessao">Psicologia / Neuropsicologia</option>
+              <option value="consultoria">Consultoria em liderança e organizações</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 7px; color: oklch(28% 0.03 155);">Mensagem</label>
+            <textarea value="{{ formMessage }}" oninput="{{ setFormMessage }}" required="" placeholder="Conte um pouco sobre o que te trouxe até aqui" rows="4" style="width: 100%; padding: 13px 15px; border-radius: 6px; border: 1px solid oklch(85% 0.012 80); font-size: 15px; font-family: inherit; resize: vertical; background: oklch(97% 0.014 80);"></textarea>
+          </div>
+          <button type="submit" style="margin-top: 6px; background: oklch(28% 0.045 155); color: white; border: none; padding: 16px; border-radius: 6px; font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;" style-hover="background: oklch(20% 0.045 155);">Enviar mensagem</button>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: oklch(16% 0.03 155); padding: 44px {{ sectionPadX }} 36px;">
+    <div style="max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px; padding-bottom: 32px; border-bottom: 1px solid oklch(28% 0.03 155);">
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <img src="assets/logo-cg.png" alt="CGusmão" style="width: 32px; height: auto;"></img>
+        <span style="font-family: 'Newsreader', Georgia, serif; font-size: 15.5px; color: oklch(95% 0.005 155);">CGusmão</span>
+      </div>
+      <div style="display: flex; gap: 20px; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
+        <a href="#" style="color: oklch(75% 0.015 155);">Instagram</a>
+        <a href="#" style="color: oklch(75% 0.015 155);">LinkedIn</a>
+      </div>
+    </div>
+    <p style="margin: 24px auto 0; max-width: 1220px; font-size: 12.5px; color: oklch(58% 0.015 155); text-align: center;">© 2026 CGusmão | Pessoas &amp; Bem-Estar. Todos os direitos reservados.</p>
+  </footer>
+
+  <a href="https://wa.me/5581992527965" target="_blank" rel="noopener" aria-label="WhatsApp" style="position: fixed; bottom: 16px; right: 16px; width: 54px; height: 54px; border-radius: 50%; background: oklch(28% 0.045 155); display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 32px -8px oklch(15% 0.05 155 / 0.55); z-index: 60;" style-hover="transform: scale(1.06);">
+    <svg width="26" height="26" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-6.9 12L2 18l4.2-1.1A8 8 0 1 0 10 2Z" fill="none" stroke="white" stroke-width="1.6"></path></svg>
+  </a>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    mobileMenuOpen: false,
+    isMobile: false,
+    isSmall: false,
+    isMedium: false,
+    formName: '',
+    formEmail: '',
+    formSubject: 'sessao',
+    formMessage: '',
+    formSubmitted: false,
+  };
+
+  componentDidMount() {
+    this.checkWidth();
+    window.addEventListener('resize', this.checkWidth);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.checkWidth);
+  }
+
+  checkWidth = () => {
+    const isMobile = window.innerWidth < 980;
+    const isSmall = window.innerWidth < 520;
+    const isMedium = window.innerWidth >= 980 && window.innerWidth < 1240;
+    if (isMobile !== this.state.isMobile || isSmall !== this.state.isSmall || isMedium !== this.state.isMedium) {
+      this.setState({ isMobile, isSmall, isMedium });
+    }
+  };
+
+  toggleMenu = () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMenu = () => this.setState({ mobileMenuOpen: false });
+
+  setFormName = (e) => this.setState({ formName: e.target.value });
+  setFormEmail = (e) => this.setState({ formEmail: e.target.value });
+  setFormSubject = (e) => this.setState({ formSubject: e.target.value });
+  setFormMessage = (e) => this.setState({ formMessage: e.target.value });
+
+  handleSubmit = (e) => {
+    e.preventDefault();
+    const { formName, formEmail, formSubject, formMessage } = this.state;
+    const subjectMap = { sessao: 'Psicologia / Neuropsicologia', consultoria: 'Consultoria em liderança e organizações', outro: 'Outro assunto' };
+    const subject = `Contato pelo site: ${subjectMap[formSubject] || formSubject}`;
+    const body = `Nome: ${formName}\nE-mail: ${formEmail}\nAssunto: ${subjectMap[formSubject] || formSubject}\n\nMensagem:\n${formMessage}`;
+    window.location.href = `mailto:cgusmao@cgusmao.com.br?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    this.setState({ formSubmitted: true });
+  };
+
+  testimonials = [
+    { quote: 'A avaliação neuropsicológica trouxe clareza que eu buscava há anos. O acompanhamento é técnico, mas nunca perde o cuidado humano.', name: 'Camila R.', role: 'Paciente em acompanhamento' },
+    { quote: 'Trouxemos a consultoria para trabalhar saúde mental e liderança com nosso time de gestores. Nada de teste pronto, foi conversa real, com resultado real.', name: 'Fernando A.', role: 'RH, empresa de tecnologia' },
+    { quote: 'Encontrei um espaço de psicoterapia onde me sinto ouvida de verdade, sem pressa e sem julgamento.', name: 'Juliana M.', role: 'Paciente em terapia' },
+  ];
+
+  renderVals() {
+    const { mobileMenuOpen, isMobile, isSmall, isMedium, formName, formEmail, formSubject, formMessage, formSubmitted } = this.state;
+    return {
+      navDisplayDesktop: isMobile ? 'none' : 'flex',
+      navGap: isMedium ? '16px' : '28px',
+      waBtnPad: isMedium ? '10px 14px' : '12px 22px',
+      waButtonDisplay: isMobile ? 'none' : 'flex',
+      hamburgerDisplay: isMobile ? 'flex' : 'none',
+      mobileMenuDisplay: isMobile && mobileMenuOpen ? 'flex' : 'none',
+      twoColGrid: isMobile ? '1fr' : '1.05fr 0.95fr',
+      sobreGrid: isMobile ? '1fr' : '1fr 0.85fr',
+      contatoGrid: isMobile ? '1fr' : '1fr 1fr',
+      iconStripGrid: isSmall ? '1fr' : (isMobile ? '1fr 1fr' : 'repeat(5, 1fr)'),
+      badgeDisplay: isMobile ? 'none' : 'block',
+      headerPadX: isSmall ? '16px' : '28px',
+      sectionPadX: isSmall ? '18px' : '28px',
+      heroPadTop: isSmall ? '36px' : '60px',
+      sectionPadY: isSmall ? '64px' : (isMobile ? '80px' : '104px'),
+      ctaPadY: isSmall ? '56px' : '88px',
+      logoTextDisplay: isSmall ? 'none' : 'inline',
+      clientesGrid: isSmall ? 'repeat(2, 1fr)' : (isMobile ? 'repeat(3, 1fr)' : 'repeat(5, 1fr)'),
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      testimonials: this.testimonials,
+      formName, formEmail, formSubject, formMessage,
+      formSubmitted,
+      formNotSubmitted: !formSubmitted,
+      handleSubmit: this.handleSubmit,
+      setFormName: this.setFormName,
+      setFormEmail: this.setFormEmail,
+      setFormSubject: this.setFormSubject,
+      setFormMessage: this.setFormMessage,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
